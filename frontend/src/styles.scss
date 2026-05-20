@@ -1,0 +1,21 @@
+@import '@ncgr-shared/theme/src/base';
+
+/* App-level overrides */
+body {
+  background-color: var(--colors-neutral-50);
+}
+
+.container {
+  flex: 1;
+  padding: 24px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+code {
+  background: var(--colors-neutral-100, #f3f4f6);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}

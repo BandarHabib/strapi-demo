@@ -1,0 +1,22 @@
+header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.page-type {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+h1 { margin: 4px 0 8px; color: #0b3d2e; }
+.summary { color: #4b5563; max-width: 700px; }
+
+.body {
+  line-height: 1.7;
+  color: #1f2937;
+
+  :is(p, ul, ol) { margin: 0 0 12px; }
+}

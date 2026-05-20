@@ -1,0 +1,39 @@
+.lead { color: #4b5563; margin-bottom: 24px; max-width: 700px; }
+
+.faq {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #0b3d2e;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+
+    &::after {
+      content: '+';
+      color: #6b7280;
+      font-weight: 400;
+    }
+  }
+
+  &[open] summary::after { content: '−'; }
+
+  .answer {
+    margin-top: 12px;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  .category {
+    display: block;
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 0.8rem;
+  }
+}

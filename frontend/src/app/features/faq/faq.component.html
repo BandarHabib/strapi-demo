@@ -1,0 +1,19 @@
+<h1>Frequently Asked Questions</h1>
+<p class="lead">
+  Replaces <code>FAQController</code> + Kentico FAQ page type from EtimadPortal.
+</p>
+
+<ncgr-accordion [multiple]="true" *ngIf="faqs$ | async as faqs">
+  <ncgr-accordion-tab
+    *ngFor="let item of faqs"
+    [header]="item.question"
+  >
+    <div [innerHTML]="item.answer"></div>
+    <ncgr-tag
+      *ngIf="item.category"
+      [value]="item.category"
+      severity="info"
+      styleClass="mt-2"
+    ></ncgr-tag>
+  </ncgr-accordion-tab>
+</ncgr-accordion>

@@ -1,0 +1,28 @@
+<h1>Services</h1>
+<p class="lead">
+  Mirrors the <code>ServiceCategoriesController</code> + <code>ServicesController</code>
+  views from the Kentico EtimadPortal — but driven entirely by Strapi content types.
+</p>
+
+<ng-container *ngIf="categories$ | async as cats">
+  <section *ngFor="let cat of cats" class="category mb-4">
+    <h2>{{ cat.name }}</h2>
+    <p *ngIf="cat.description" class="text-neutral-500">{{ cat.description }}</p>
+
+    <div class="grid mt-3">
+      <ncgr-card *ngFor="let s of cat.services ?? []" styleClass="h-100">
+        <ng-template ncgrTemplate="header">
+          <ncgr-tag [value]="s.audience" severity="info"></ncgr-tag>
+        </ng-template>
+        <ng-template ncgrTemplate="content">
+          <h3 class="text-lg-bold mb-2">{{ s.name }}</h3>
+          <p class="text-md-regular text-neutral-600">{{ s.shortDescription }}</p>
+        </ng-template>
+      </ncgr-card>
+
+      <div *ngIf="(cat.services?.length ?? 0) === 0" class="text-neutral-400">
+        No services in this category yet.
+      </div>
+    </div>
+  </section>
+</ng-container>

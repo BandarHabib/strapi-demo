@@ -1,0 +1,40 @@
+<section class="hero">
+  <h1>Welcome to the Strapi Demo Portal</h1>
+  <p>
+    This page replaces what would have been a Kentico master-page in
+    <code>EtimadPortal</code>. All content below is fetched live from the
+    Strapi REST API.
+  </p>
+</section>
+
+<section class="featured" *ngIf="featured$ | async as services">
+  <h2>Featured Services</h2>
+
+  <div *ngIf="services.length === 0" class="empty">
+    No featured services yet. Open the Strapi admin panel
+    (<a href="http://localhost:1337/admin" target="_blank" rel="noopener">localhost:1337/admin</a>)
+    and toggle the <em>isFeatured</em> flag on a service.
+  </div>
+
+  <div class="grid">
+    <ncgr-card *ngFor="let s of services" styleClass="h-100">
+      <ng-template ncgrTemplate="header">
+        <span ncgr-badge [value]="s.audience" severity="info"></span>
+      </ng-template>
+      <ng-template ncgrTemplate="content">
+        <h3 class="text-lg-bold mb-2">{{ s.name }}</h3>
+        <p class="text-md-regular text-neutral-600">{{ s.shortDescription }}</p>
+      </ng-template>
+    </ncgr-card>
+  </div>
+
+  <div class="cta">
+    <button
+      ncgrButton
+      type="button"
+      label="Browse all services"
+      class="ncgr-button-primary ncgr-button-md"
+      routerLink="/services"
+    ></button>
+  </div>
+</section>

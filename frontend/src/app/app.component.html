@@ -1,0 +1,12 @@
+<ncgr-header
+  [headerData]="headerData"
+  [searchSuggestionsList]="[]"
+  language="en"
+  [hideScreenReader]="true"
+></ncgr-header>
+
+<main class="container" role="main">
+  <router-outlet />
+</main>
+
+<ncgr-footer [footerData]="footerData" language="en"></ncgr-footer>

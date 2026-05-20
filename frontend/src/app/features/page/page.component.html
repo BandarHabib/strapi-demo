@@ -1,0 +1,18 @@
+<ng-container *ngIf="page$ | async as page; else loading">
+  <article *ngIf="page; else notFound">
+    <header>
+      <small class="page-type">{{ page.pageType }}</small>
+      <h1>{{ page.title }}</h1>
+      <p *ngIf="page.summary" class="summary">{{ page.summary }}</p>
+    </header>
+    <div class="body" [innerHTML]="page.body"></div>
+  </article>
+
+  <ng-template #notFound>
+    <p>Page not found.</p>
+  </ng-template>
+</ng-container>
+
+<ng-template #loading>
+  <p>Loading page from Strapi…</p>
+</ng-template>
