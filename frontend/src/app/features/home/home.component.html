@@ -19,7 +19,7 @@
   <div class="grid">
     <ncgr-card *ngFor="let s of services" styleClass="h-100">
       <ng-template ncgrTemplate="header">
-        <span ncgr-badge [value]="s.audience" severity="info"></span>
+        <ncgr-badge [value]="s.audience ?? ''" severity="info"></ncgr-badge>
       </ng-template>
       <ng-template ncgrTemplate="content">
         <h3 class="text-lg-bold mb-2">{{ s.name }}</h3>

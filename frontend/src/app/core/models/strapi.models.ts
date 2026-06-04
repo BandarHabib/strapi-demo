@@ -78,6 +78,7 @@ export interface FaqEntity {
   answer: string;
   category?: string;
   order?: number;
+  file?: StrapiMedia | null;
 }
 
 export interface MenuItemEntity {
